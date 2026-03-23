@@ -1,0 +1,53 @@
+
+.target-cursor-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 10005; /* Above everything else */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.target-cursor-dot {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--cyber-blue, #5b8fb9);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyber-blue, #5b8fb9);
+}
+
+.target-cursor-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--cyber-blue, #5b8fb9);
+  border-style: solid;
+  border-width: 2px;
+  transition: border-color 0.3s ease;
+}
+
+/* Corner positions relative to the center when NOT locked on a target */
+.corner-tl {
+  border-right: none;
+  border-bottom: none;
+  /* GSAP will handle actual positioning, these are defaults */
+}
+
+.corner-tr {
+  border-left: none;
+  border-bottom: none;
+}
+
+.corner-br {
+  border-left: none;
+  border-top: none;
+}
+
+.corner-bl {
+  border-right: none;
+  border-top: none;
+}

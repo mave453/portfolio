@@ -1,0 +1,83 @@
+/* 
+   FloatingElements.css
+   Dynamic floating and swaying animations for a premium, lightweight UI feel.
+*/
+
+:root {
+    --float-duration: 4s;
+    --float-distance: 12px;
+}
+
+/* Keyframes for smooth vertical floating */
+@keyframes floatUpAndDown {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(calc(-1 * var(--float-distance)));
+    }
+}
+
+/* Keyframes for subtle rotation/sway */
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(1.5deg);
+    }
+}
+
+/* Keyframes combining both for a truly "floating in air" look */
+@keyframes floatInAir {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    33% {
+        transform: translateY(calc(-1 * var(--float-distance) * 0.5)) rotate(0.5deg);
+    }
+    66% {
+        transform: translateY(calc(-1 * var(--float-distance))) rotate(-0.5deg);
+    }
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+}
+
+/* Base Utility Class */
+.floating-element {
+    animation-name: floatInAir;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+    will-change: transform;
+}
+
+/* Variations for staggering speeds and intensities */
+.floating-slow {
+    animation-duration: 6s;
+    --float-distance: 8px;
+}
+
+.floating-medium {
+    animation-duration: 4s;
+    --float-distance: 15px;
+}
+
+.floating-fast {
+    animation-duration: 3s;
+    --float-distance: 20px;
+}
+
+/* Sub-variations */
+.float-1 { animation-duration: 4.5s; animation-delay: 0.2s; }
+.float-2 { animation-duration: 5.2s; animation-delay: -1.5s; }
+.float-3 { animation-duration: 3.8s; animation-delay: -0.7s; }
+.float-4 { animation-duration: 6.5s; animation-delay: -3.2s; }
+.float-5 { animation-duration: 4.1s; animation-delay: -2.1s; }
+
+/* Handling Hover: many floating elements should pause/slow down on hover for interactivity */
+.floating-element:hover {
+    animation-play-state: paused;
+    filter: brightness(1.1);
+    transition: filter 0.3s ease;
+}

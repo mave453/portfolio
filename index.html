@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyberpunk Portfolio | Next-Gen UI</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/TargetCursor.css">
+    <link rel="stylesheet" href="css/FloatingElements.css">
+    <link rel="stylesheet" href="css/ElectricBorder.css">
+    <link rel="stylesheet" href="css/LightPillar.css">
+    <!-- Load Three.js for LightPillar -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        @keyframes shinyMove {
+            0% {
+                background-position: 150% center;
+            }
+
+            100% {
+                background-position: -50% center;
+            }
+        }
+
+        .shiny-text-v3 {
+            display: inline-block;
+            vertical-align: middle;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+            text-shadow: none;
+
+            /* Animated Shiny Sweep */
+            background-image: linear-gradient(120deg, #635a5a 0%, #635a5a 40%, #ffffff 50%, #635a5a 60%, #635a5a 100%);
+            background-size: 200% auto;
+            background-position: 150% center;
+            animation: shinyMove 2s linear infinite;
+        }
+
+        h1.hero-title .shiny-text-v3 {
+            text-shadow: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="neon-spinner"></div>
+            <p class="loader-text">INITIALIZING SYSTEM_</p>
+        </div>
+    </div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Cursor (Replaced by TargetCursor) -->
+
+    <!-- Background Spotlight -->
+    <div id="spotlight"></div>
+
+    <!-- Header / Nav -->
+    <header>
+        <nav class="navbar">
+            <div class="nav-logo text-pressure-target">MY PORTFOLIO</div>
+            <ul class="nav-links">
+                <li><a href="#hero">HOME</a></li>
+                <li><a href="#projects">WORKS</a></li>
+                <li><a href="#about">SKILL</a></li>
+                <li><a href="#journey">EDUCATION</a></li>
+                <li><a href="#certificates">CERTIFICATES</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Content -->
+    <main>
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-container">
+                <div class="hero-text-block floating-element float-1">
+                    <p class="pixel-text accent-blue welcome-tag">WELCOME TO MY PORTFOLIO!</p>
+                    <h1 class="hero-title">HI, I'M <span class="accent-text-1 shiny-text-v3" data-speed="2"
+                            data-color="#635a5a" data-shine-color="#ffffff">MUGILLAN</span></h1>
+                    <p class="hero-subtitle">
+                        Building things that look cool, feel right, and sometimes break rules.<br>
+                        Because safe designs are boring.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="aesthetic-button primary">Download Resume</a>
+                        <a href="#contact" class="aesthetic-button secondary">Download CV</a>
+                    </div>
+                </div>
+                <div class="hero-profile floating-element float-2"><img src="img/profile.jpg" alt="Profile"></div>
+            </div>
+        </section>
+
+        <!-- 2. WORKS SECTION -->
+        <section id="projects" class="section projects-section">
+            <div class="container reveal">
+                <h2 class="section-title text-pressure-target">WORKS // <span class="accent-red">PROJECT_DATA</span>
+                </h2>
+                <div class="projects-grid bento-grid">
+
+                    <!-- Project 1 -->
+                    <div class="electric-border floating-element float-3" data-speed="1" data-chaos="0.05" style="--electric-border-color: #7df9ff; border-radius: 16px;">
+                        <div class="eb-canvas-container">
+                            <canvas class="eb-canvas"></canvas>
+                        </div>
+                        <div class="eb-layers">
+                            <div class="eb-glow-1"></div>
+                            <div class="eb-glow-2"></div>
+                            <div class="eb-background-glow"></div>
+                        </div>
+                        <div class="eb-content">
+                            <div class="project-card bento-card" onclick="openModal('proj1')" style="margin: 0;">
+                                <div class="project-img p1">
+                                    <div class="project-overlay">
+                                        <h3 class="overlay-title text-pressure-target">MODULE_01: DASHBOARD</h3>
+                                        <p class="overlay-desc">Click to view details</p>
+                                        <div class="overlay-icon">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                                                stroke-width="2" fill="none" class="feather feather-external-link">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="electric-border floating-element float-4" data-speed="1" data-chaos="0.05" style="--electric-border-color: #ff7d7d; border-radius: 16px;">
+                        <div class="eb-canvas-container">
+                            <canvas class="eb-canvas"></canvas>
+                        </div>
+                        <div class="eb-layers">
+                            <div class="eb-glow-1"></div>
+                            <div class="eb-glow-2"></div>
+                            <div class="eb-background-glow"></div>
+                        </div>
+                        <div class="eb-content">
+                            <div class="project-card bento-card" onclick="openModal('proj2')" style="margin: 0;">
+                                <div class="project-img p2">
+                                    <div class="project-overlay">
+                                        <h3 class="overlay-title text-pressure-target">MODULE_02: SYSTEMS</h3>
+                                        <p class="overlay-desc">Click to view details</p>
+                                        <div class="overlay-icon">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                                                stroke-width="2" fill="none" class="feather feather-external-link">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="electric-border floating-element float-5" data-speed="1" data-chaos="0.05" style="--electric-border-color: #bd7dff; border-radius: 16px;">
+                        <div class="eb-canvas-container">
+                            <canvas class="eb-canvas"></canvas>
+                        </div>
+                        <div class="eb-layers">
+                            <div class="eb-glow-1"></div>
+                            <div class="eb-glow-2"></div>
+                            <div class="eb-background-glow"></div>
+                        </div>
+                        <div class="eb-content">
+                            <div class="project-card bento-card" onclick="openModal('proj3')" style="margin: 0;">
+                                <div class="project-img p3">
+                                    <div class="project-overlay">
+                                        <h3 class="overlay-title text-pressure-target">MODULE_03: COMMAND</h3>
+                                        <p class="overlay-desc">Click to view details</p>
+                                        <div class="overlay-icon">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                                                stroke-width="2" fill="none" class="feather feather-external-link">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Project 4 -->
+                    <div class="electric-border floating-element float-6" data-speed="1" data-chaos="0.05" style="--electric-border-color: #ffb84d; border-radius: 16px;">
+                        <div class="eb-canvas-container">
+                            <canvas class="eb-canvas"></canvas>
+                        </div>
+                        <div class="eb-layers">
+                            <div class="eb-glow-1"></div>
+                            <div class="eb-glow-2"></div>
+                            <div class="eb-background-glow"></div>
+                        </div>
+                        <div class="eb-content">
+                            <div class="project-card bento-card" onclick="openModal('proj4')" style="margin: 0;">
+                                <div class="project-img p4">
+                                    <div class="project-overlay">
+                                        <h3 class="overlay-title text-pressure-target">MODULE_04: INTERFACE</h3>
+                                        <p class="overlay-desc">Click to view details</p>
+                                        <div class="overlay-icon">
+                                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor"
+                                                stroke-width="2" fill="none" class="feather feather-external-link">
+                                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                                <polyline points="15 3 21 3 21 9"></polyline>
+                                                <line x1="10" y1="14" x2="21" y2="3"></line>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SKILL SECTION -->
+        <section id="about" class="section about-section">
+            <div class="container tech-frame reveal">
+                <span class="corner-bl"></span><span class="corner-br"></span>
+                <h2 class="section-title text-pressure-target">SKILL // <span class="accent-blue">TECH_STACK</span></h2>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <h3 class="text-pressure-target">USER_BIOGRAPHY</h3>
+                        <p>I build refined digital products with a focus on minimalism, speed, and emotional design. My
+                            work bridges the gap between complex engineering and human intuition.</p>
+                        <div class="stats-container">
+                            <div class="stat-box tech-frame floating-element float-1">
+                                <span class="corner-bl"></span><span class="corner-br"></span>
+                                <h4 class="accent-blue pixel-text" style="font-size: 0.6rem;">CORE_ARCH</h4>
+                                <p class="text-dim" style="font-size: 0.8rem;">Robust & Scalable</p>
+                            </div>
+                            <div class="stat-box tech-frame floating-element float-2">
+                                <span class="corner-bl"></span><span class="corner-br"></span>
+                                <h4 class="accent-red pixel-text" style="font-size: 0.6rem;">VISUAL_UI</h4>
+                                <p class="text-dim" style="font-size: 0.8rem;">Clean & Intentional</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="skills-container tech-frame" style="background: rgba(91, 143, 185, 0.05);">
+                        <span class="corner-bl"></span><span class="corner-br"></span>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>UX_ENGINEERING</span><span class="pct" data-val="95">0%</span>
+                            </div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" data-width="95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>MOTION_SYSTEMS</span><span class="pct" data-val="90">0%</span>
+                            </div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-info"><span>FRONTEND_CORE</span><span class="pct" data-val="88">0%</span>
+                            </div>
+                            <div class="progress-bg">
+                                <div class="progress-fill" data-width="88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. EDUCATION SECTION -->
+        <section id="journey" class="section journey-section">
+            <div class="container reveal">
+                <h2 class="section-title text-pressure-target">EDUCATION // <span class="accent-blue">ACAD_TRAILS</span>
+                </h2>
+                <div class="timeline">
+                    <div class="timeline-node">
+                        <div class="node-content tech-frame floating-element float-3">
+                            <span class="corner-bl"></span><span class="corner-br"></span>
+                            <h4 class="pixel-text accent-blue" style="font-size: 0.7rem;">DESIGN_LEAD</h4>
+                            <span class="node-date">2024 - PRESENT // STUDIO_MIN</span>
+                            <p class="text-dim">Leading creative direction for technical branding projects.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-node right">
+                        <div class="node-content tech-frame floating-element float-4">
+                            <span class="corner-bl"></span><span class="corner-br"></span>
+                            <h4 class="pixel-text accent-red" style="font-size: 0.7rem;">INTER_DESIGN</h4>
+                            <span class="node-date">2022 - 2024 // FLUX_DIGI</span>
+                            <p class="text-dim">Crafting high-density interfaces for tech startups.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="node-content tech-frame floating-element float-5">
+                            <span class="corner-bl"></span><span class="corner-br"></span>
+                            <h4 class="pixel-text accent-blue" style="font-size: 0.7rem;">SYS_DEV</h4>
+                            <span class="node-date">2021 - 2022 // CORE_SOC</span>
+                            <p class="text-dim">Optimizing component libraries and design systems.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CERTIFICATES SECTION -->
+        <section id="certificates" class="section certificates-section">
+            <div class="container reveal">
+                <h2 class="section-title text-pressure-target">CERTIFICATES // <span
+                        class="accent-red">VALID_LOGS</span></h2>
+                <div class="projects-grid">
+                    <div class="project-card tech-frame floating-element float-1">
+                        <span class="corner-bl"></span><span class="corner-br"></span>
+                        <div class="project-info">
+                            <h3 class="text-pressure-target">ADVANCED_UI_ARCHITECT</h3>
+                            <p class="text-dim" style="font-size: 0.7rem;">[ ISSUED BY: TECH_ACADE ]</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">UX_CORE</span>
+                                <span class="tech-tag">SYSTEMS</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card tech-frame floating-element float-1">
+                        <span class="corner-bl"></span><span class="corner-br"></span>
+                        <div class="project-info">
+                            <h3 class="text-pressure-target">MOTION_DESIGN_MASTERY</h3>
+                            <p class="text-dim" style="font-size: 0.7rem;">[ ISSUED BY: MOTION_SYS ]</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">GLSL</span>
+                                <span class="tech-tag">GSAP</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="project-card tech-frame floating-element float-1">
+                        <span class="corner-bl"></span><span class="corner-br"></span>
+                        <div class="project-info">
+                            <h3 class="text-pressure-target">FULLSTACK_ENGINEERING</h3>
+                            <p class="text-dim" style="font-size: 0.7rem;">[ ISSUED BY: CODE_ELITE ]</p>
+                            <div class="tech-stack">
+                                <span class="tech-tag">REACT</span>
+                                <span class="tech-tag">NODE</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT SECTION -->
+        <section id="contact" class="section contact-section">
+            <div class="container reveal">
+                <h2 class="section-title text-pressure-target">CONTACT // <span class="accent-blue">COMMS_LINK</span>
+                </h2>
+                <div class="contact-wrapper tech-frame floating-element float-2">
+                    <span class="corner-bl"></span><span class="corner-br"></span>
+                    <form id="contact-form" class="cyber-form">
+                        <div class="input-group">
+                            <input type="text" id="name" required placeholder="[USER_NAME]">
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" required placeholder="[USER_EMAIL]">
+                        </div>
+                        <div class="input-group">
+                            <textarea id="message" rows="5" required placeholder="[MSG_ENTRY_DATA]"></textarea>
+                        </div>
+                        <button type="submit" class="aesthetic-button primary" style="width: 100%;">
+                            UPLOAD_MESSAGE
+                        </button>
+                        <div id="form-status" class="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 6. FOOTER -->
+    <footer class="footer">
+        <div class="footer-content tech-frame" style="border-left: none; border-right: none; border-bottom: none;">
+            <span class="corner-bl"></span><span class="corner-br"></span>
+            <div class="footer-logo pixel-text shiny-text-v3" data-speed="2" data-color="#635a5a"
+                data-shine-color="#ffffff">[MUGILLAN] // 2026.V1</div>
+            <div class="social-links">
+                <a href="#" class="social-icon">GHX</a>
+                <a href="#" class="social-icon">INX</a>
+                <a href="#" class="social-icon">TWX</a>
+            </div>
+            <p class="pixel-text" style="font-size: 0.5rem; margin-top: 20px; opacity: 0.4;">CONNECTION_STABILITY:
+                UNSTABLE_</p>
+        </div>
+    </footer>
+
+    <!-- Project Modal Overlay -->
+    <div id="project-modal" class="modal-overlay">
+        <div class="modal-content glass-panel">
+            <span class="close-modal" onclick="closeModal()" data-magnetic>&times;</span>
+            <div class="modal-body" id="modal-body">
+                <!-- Content injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- LightPillar Background -->
+    <div id="light-pillar-bg" style="position: fixed; top: 0; left: 0; width: 100%; height: 100vh; z-index: -5; pointer-events: none;"></div>
+
+    <div class="crsr"></div>
+    <div id="fluid-canvas-container">
+        <canvas id="fluid-canvas"></canvas>
+    </div>
+
+    <!-- External Scripts (GSAP) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js"></script>
+
+    <!-- Vanilla JS Scripts -->
+    <!-- <script src="js/cursor.js"></script> --> <!-- Replaced by TargetCursor -->
+    <script src="js/fluid-cursor.js"></script>
+    <script src="js/target-cursor.js"></script>
+    <script src="js/floating.js"></script>
+    <script src="js/ElectricBorder.js"></script>
+    <script src="js/LightPillar.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize Fluid Background
+            if (window.initFluidCursor) {
+                window.initFluidCursor({
+                    canvasId: 'fluid-canvas',
+                    SPLAT_RADIUS: 0.15,
+                    CURL: 3,
+                    DENSITY_DISSIPATION: 3.5
+                });
+            }
+
+            // Initialize Advanced Target Cursor
+            if (window.initTargetCursor) {
+                window.initTargetCursor({
+                    targetSelector: '.aesthetic-button, .nav-links a, .project-card, .social-icon, .close-modal, .tech-tag',
+                    spinDuration: 2.7,
+                    hoverDuration: 0.5,
+                    parallaxOn: true
+                });
+            }
+        });
+    </script>
+    <script src="js/text-pressure.js"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>

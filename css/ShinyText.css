@@ -1,0 +1,23 @@
+/* 
+ * ShinyText.css (Animated Version)
+ * Resets for the ShinyText JS controller.
+ */
+
+.shiny-text {
+    /* Base styles to ensure clipping works */
+    display: inline-block;
+    vertical-align: middle;
+    background-repeat: no-repeat;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    
+    /* Ensure no transitions interfere with JS-driven background-position */
+    transition: none !important;
+}
+
+/* Specific resets for hero text to ensure it overrides style.css neatly */
+h1.hero-title .shiny-text {
+    text-shadow: none !important;
+}
